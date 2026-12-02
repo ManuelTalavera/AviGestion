@@ -8,16 +8,17 @@ namespace AviGestion_.Logica
     {
         private static DatosBitacora datos = new DatosBitacora();
 
-        
+        // Si la bitácora falla, no se interrumpe lo que el usuario estaba haciendo,
+        // pero queda registrado como anomalía interna.
         public static void Registrar(string usuario, string accion, string modulo, string detalle = "")
         {
             try
             {
                 datos.Registrar(usuario, accion, modulo, detalle);
             }
-            catch
+            catch (Exception ex)
             {
-               
+                AnomaliaLogica.RegistrarError("Bitácora (" + modulo + ")", ex, usuario);
             }
         }
 

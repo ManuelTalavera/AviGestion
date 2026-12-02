@@ -45,10 +45,18 @@ namespace AviGestion_.Interfaz
             CargarTablero();
         }
 
-        // Camiones que están en el depósito (pueden recibir pedidos)
+        private void btnVolverMenu_Click(object sender, EventArgs e)
+        {
+            this.Close(); // FormMenu se vuelve a mostrar con FormClosed
+        }
+
+        // Camiones que están en el depósito (pueden recibir pedidos).
+        // "Activo" es el estado con el que el ABM de Vehículos da de alta o reactiva un camión:
+        // para esta pantalla equivale a "Disponible". Los "Inactivo" y los "En camino" no aparecen.
         private static string FiltroDeposito()
         {
-            return "Estado = '" + AsignacionLogica.VehiculoDisponible + "' OR Estado = '" + AsignacionLogica.VehiculoCargando + "'";
+            return "Estado = '" + AsignacionLogica.VehiculoDisponible + "' OR Estado = '" + AsignacionLogica.VehiculoCargando
+                 + "' OR Estado = 'Activo'";
         }
 
         // ---------------------------------------------------------------
@@ -581,7 +589,7 @@ namespace AviGestion_.Interfaz
             }
 
             BitacoraLogica.Registrar(usuarioActual.Nombre,
-                "Cargó el pedido #" + idPedido + " en el vehículo " + camion.Patente, "Pedidos", "Carga exitosa del pedido #"+idPedido+" en el vehiculo");
+                "Cargó el pedido #" + idPedido + " en el vehículo " + camion.Patente, "Pedidos", "Carga exitosa del pedido #" + idPedido + " en el vehiculo");
 
             // Se recarga después del evento para no destruir el combo mientras se usa
             BeginInvoke((Action)CargarTablero);

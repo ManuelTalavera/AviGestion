@@ -78,6 +78,8 @@ namespace AviGestion_.Datos
                     cmd.ExecuteNonQuery();
                 }
             }
+            // El stock forma parte del dígito verificador: se vuelve a firmar el producto.
+            IntegridadLogica.Firmar("Productos", idProducto);
         }
 
         public Alerta ObtenerAlertaActiva(int idProducto, string tipoAlerta)

@@ -10,7 +10,11 @@ namespace AviGestion_.Datos
         public const string NOMBRE_BACKUP_MANUAL = "Backup Full AviGestion";
         public const string NOMBRE_BACKUP_AUTOMATICO = "Backup Automatico AviGestion";
 
-        
+        // Claves de la tabla Configuracion
+        public const string CLAVE_FRECUENCIA_HORAS = "BackupFrecuenciaHoras";
+        public const string CLAVE_RETENCION_DIAS = "BackupRetencionDias";
+
+
         public void GenerarBackupCompleto(string rutaArchivo)
         {
             GenerarBackupCompleto(rutaArchivo, NOMBRE_BACKUP_MANUAL);
@@ -23,7 +27,7 @@ namespace AviGestion_.Datos
                 string sql = @"BACKUP DATABASE [Avigestion] TO DISK = @ruta WITH INIT, FORMAT, NAME = @nombre";
                 using (SqlCommand cmd = new SqlCommand(sql, cn))
                 {
-                    cmd.CommandTimeout = 300; 
+                    cmd.CommandTimeout = 300;
                     cmd.Parameters.AddWithValue("@ruta", rutaArchivo);
                     cmd.Parameters.AddWithValue("@nombre", nombreBackup);
                     cn.Open();
@@ -32,7 +36,7 @@ namespace AviGestion_.Datos
             }
         }
 
-        
+
         public string CarpetaBackupPorDefecto()
         {
             try
@@ -54,48 +58,65 @@ namespace AviGestion_.Datos
             }
             catch { }
 
-            
+
             string carpeta = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "AviGestion", "Backups");
             Directory.CreateDirectory(carpeta);
             return carpeta;
         }
 
-        
-        public bool ExisteBackupAutomaticoHoy()
+
+        // Fecha del último backup automático. Si no se puede consultar, lanza la excepción
+        // (así el backup automático no se repite sin parar cuando falla la consulta).
+        public DateTime? FechaUltimoBackupAutomatico()
         {
             using (SqlConnection cn = Conexion.ObtenerConexionMaster())
             {
-                string sql = @"SELECT COUNT(*) FROM msdb.dbo.backupset
-                               WHERE database_name = 'Avigestion' AND type = 'D' AND name = @nombre
-                                 AND backup_start_date >= CAST(GETDATE() AS date)";
+                string sql = @"SELECT MAX(backup_finish_date) FROM msdb.dbo.backupset
+                               WHERE database_name = 'Avigestion' AND type = 'D' AND name = @nombre";
                 using (SqlCommand cmd = new SqlCommand(sql, cn))
                 {
                     cmd.Parameters.AddWithValue("@nombre", NOMBRE_BACKUP_AUTOMATICO);
                     cn.Open();
-                    return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+                    object r = cmd.ExecuteScalar();
+                    return (r == null || r == DBNull.Value) ? (DateTime?)null : (DateTime)r;
                 }
             }
         }
 
+        // Para mostrar en pantalla: si falla devuelve null.
         public DateTime? UltimoBackupAutomatico()
         {
-            try
-            {
-                using (SqlConnection cn = Conexion.ObtenerConexionMaster())
-                {
-                    string sql = @"SELECT MAX(backup_finish_date) FROM msdb.dbo.backupset
-                                   WHERE database_name = 'Avigestion' AND type = 'D' AND name = @nombre";
-                    using (SqlCommand cmd = new SqlCommand(sql, cn))
-                    {
-                        cmd.Parameters.AddWithValue("@nombre", NOMBRE_BACKUP_AUTOMATICO);
-                        cn.Open();
-                        object r = cmd.ExecuteScalar();
-                        return (r == null || r == DBNull.Value) ? (DateTime?)null : (DateTime)r;
-                    }
-                }
-            }
+            try { return FechaUltimoBackupAutomatico(); }
             catch { return null; }
+        }
+
+        // CONFIGURACIÓN (stored procedures SP_ObtenerConfiguracion / SP_GuardarConfiguracion)
+        // Devuelve null si la clave no existe.
+        public string LeerConfiguracion(string clave)
+        {
+            using (SqlConnection cn = Conexion.ObtenerConexion())
+            using (SqlCommand cmd = new SqlCommand("SP_ObtenerConfiguracion", cn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@Clave", clave);
+                cn.Open();
+                object r = cmd.ExecuteScalar();
+                return (r == null || r == DBNull.Value) ? null : r.ToString();
+            }
+        }
+
+        public void GuardarConfiguracion(string clave, string valor)
+        {
+            using (SqlConnection cn = Conexion.ObtenerConexion())
+            using (SqlCommand cmd = new SqlCommand("SP_GuardarConfiguracion", cn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@Clave", clave);
+                cmd.Parameters.AddWithValue("@Valor", valor);
+                cn.Open();
+                cmd.ExecuteNonQuery();
+            }
         }
 
         // RESTAURAR
@@ -163,7 +184,7 @@ namespace AviGestion_.Datos
                 }
                 finally
                 {
-                    
+
                     try { Ejecutar(cn, "ALTER DATABASE [Avigestion] SET MULTI_USER WITH ROLLBACK IMMEDIATE"); } catch { }
                 }
             }

@@ -115,10 +115,12 @@
     <Compile Include="Datos\CategoriaDatos.cs" />
     <Compile Include="Datos\ClienteDatos.cs" />
     <Compile Include="Datos\Conexion.cs" />
+    <Compile Include="Datos\DatosAnomalia.cs" />
     <Compile Include="Datos\DatosAsignacion.cs" />
     <Compile Include="Datos\DatosGestionAlerta.cs" />
     <Compile Include="Datos\DatosBakcup.cs" />
     <Compile Include="Datos\DatosBitacora.cs" />
+    <Compile Include="Datos\DatosIntegridad.cs" />
     <Compile Include="Datos\DatosProducto.cs" />
     <Compile Include="Datos\DatosStock.cs" />
     <Compile Include="Datos\EntregaDatos.cs" />
@@ -236,6 +238,7 @@
     <Compile Include="Interfaz\HojaDeCargaPdf.cs" />
     <Compile Include="Logica\ABM_Producto.cs" />
     <Compile Include="Logica\Alerta.cs" />
+    <Compile Include="Logica\AnomaliaLogica.cs" />
     <Compile Include="Logica\AsignacionLogica.cs" />
     <Compile Include="Logica\BackupLogica.cs" />
     <Compile Include="Logica\BitacoraLogica.cs" />
@@ -248,6 +251,7 @@
     <Compile Include="Logica\GestionAlertaLogica.cs" />
     <Compile Include="Logica\HistorialClienteLogica.cs" />
     <Compile Include="Logica\HistorialPedido.cs" />
+    <Compile Include="Logica\IntegridadLogica.cs" />
     <Compile Include="Logica\PagoPedidoLogica.cs" />
     <Compile Include="Logica\PagoPedido.cs" />
     <Compile Include="Logica\PedidoLogica.cs" />

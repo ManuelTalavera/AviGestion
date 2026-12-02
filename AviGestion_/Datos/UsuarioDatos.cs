@@ -110,7 +110,8 @@ namespace AviGestion_.Datos
             using (SqlConnection conexion = Conexion.ObtenerConexion())
             {
                 string query = "INSERT INTO Usuarios (Nombre, Apellido, Contrasena, Rol, Mail) " +
-                                "VALUES (@Nombre, @Apellido, @Contrasena, @Rol, @Mail)";
+                                "VALUES (@Nombre, @Apellido, @Contrasena, @Rol, @Mail); " +
+                                "SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
                 SqlCommand comando = new SqlCommand(query, conexion);
                 comando.Parameters.AddWithValue("@Nombre", usuario.Nombre);
@@ -120,7 +121,8 @@ namespace AviGestion_.Datos
                 comando.Parameters.AddWithValue("@Mail", (object)usuario.Mail ?? DBNull.Value);
 
                 conexion.Open();
-                comando.ExecuteNonQuery();
+                int nuevoId = Convert.ToInt32(comando.ExecuteScalar());
+                IntegridadLogica.Firmar("Usuarios", nuevoId);
             }
         }
 
@@ -141,6 +143,7 @@ namespace AviGestion_.Datos
 
                 conexion.Open();
                 comando.ExecuteNonQuery();
+                IntegridadLogica.Firmar("Usuarios", usuario.IdUsuario);
             }
         }
 
@@ -155,6 +158,7 @@ namespace AviGestion_.Datos
 
                 conexion.Open();
                 comando.ExecuteNonQuery();
+                IntegridadLogica.Quitar("Usuarios", idUsuario);
             }
         }
 
@@ -234,7 +238,9 @@ namespace AviGestion_.Datos
                 comando.Parameters.AddWithValue("@IdUsuario", idUsuario);
 
                 conexion.Open();
-                return comando.ExecuteNonQuery() > 0;
+                bool ok = comando.ExecuteNonQuery() > 0;
+                if (ok) IntegridadLogica.Firmar("Usuarios", idUsuario);
+                return ok;
             }
         }
 

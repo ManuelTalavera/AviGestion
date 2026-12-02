@@ -68,7 +68,7 @@ namespace AviGestion_.Datos
             };
         }
 
-       
+
         public bool ExisteCodigo(string codigo, int idExcluir)
         {
             using (SqlConnection cn = Conexion.ObtenerConexion())
@@ -91,7 +91,8 @@ namespace AviGestion_.Datos
             using (SqlConnection cn = Conexion.ObtenerConexion())
             {
                 string sql = @"INSERT INTO Productos (Codigo, Descripcion, Categoria, Id_Categoria, Precio, Stock, StockMinimo, StockMaximo, Estado, DigitoVerificador) 
-                               VALUES (@codigo, @descripcion, @categoria, @idCategoria, @precio, @stock, @stockMinimo, @stockMaximo, @estado, @digito)";
+                               VALUES (@codigo, @descripcion, @categoria, @idCategoria, @precio, @stock, @stockMinimo, @stockMaximo, @estado, @digito);
+                               SELECT CAST(SCOPE_IDENTITY() AS INT);";
                 using (SqlCommand cmd = new SqlCommand(sql, cn))
                 {
                     cmd.Parameters.AddWithValue("@codigo", p.Codigo);
@@ -105,7 +106,8 @@ namespace AviGestion_.Datos
                     cmd.Parameters.AddWithValue("@estado", p.Estado);
                     cmd.Parameters.AddWithValue("@digito", p.DigitoVerificador);
                     cn.Open();
-                    cmd.ExecuteNonQuery();
+                    int nuevoId = Convert.ToInt32(cmd.ExecuteScalar());
+                    IntegridadLogica.Firmar("Productos", nuevoId);
                 }
             }
         }
@@ -134,11 +136,12 @@ namespace AviGestion_.Datos
                     cmd.Parameters.AddWithValue("@id", p.Id);
                     cn.Open();
                     cmd.ExecuteNonQuery();
+                    IntegridadLogica.Firmar("Productos", p.Id);
                 }
             }
         }
 
-       
+
         public void VincularCategorias()
         {
             using (SqlConnection cn = Conexion.ObtenerConexion())
@@ -165,6 +168,7 @@ namespace AviGestion_.Datos
                     cmd.Parameters.AddWithValue("@id", id);
                     cn.Open();
                     cmd.ExecuteNonQuery();
+                    IntegridadLogica.Quitar("Productos", id);
                 }
             }
         }

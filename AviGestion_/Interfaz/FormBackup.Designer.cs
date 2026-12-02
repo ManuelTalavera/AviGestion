@@ -28,6 +28,14 @@
             this.btnExaminarArchivo = new System.Windows.Forms.Button();
             this.btnRestaurarBackup = new System.Windows.Forms.Button();
             this.lblAutomatico = new System.Windows.Forms.Label();
+            this.lblSeparadorConfig = new System.Windows.Forms.Label();
+            this.lblConfigTitulo = new System.Windows.Forms.Label();
+            this.lblFrecuencia = new System.Windows.Forms.Label();
+            this.cmbFrecuencia = new System.Windows.Forms.ComboBox();
+            this.lblRetencion = new System.Windows.Forms.Label();
+            this.cmbRetencion = new System.Windows.Forms.ComboBox();
+            this.btnGuardarConfig = new System.Windows.Forms.Button();
+            this.lblConfigResultado = new System.Windows.Forms.Label();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
             this.pnlContenido.SuspendLayout();
@@ -51,10 +59,18 @@
             this.pnlContenido.Controls.Add(this.btnExaminarArchivo);
             this.pnlContenido.Controls.Add(this.btnRestaurarBackup);
             this.pnlContenido.Controls.Add(this.lblAutomatico);
+            this.pnlContenido.Controls.Add(this.lblSeparadorConfig);
+            this.pnlContenido.Controls.Add(this.lblConfigTitulo);
+            this.pnlContenido.Controls.Add(this.lblFrecuencia);
+            this.pnlContenido.Controls.Add(this.cmbFrecuencia);
+            this.pnlContenido.Controls.Add(this.lblRetencion);
+            this.pnlContenido.Controls.Add(this.cmbRetencion);
+            this.pnlContenido.Controls.Add(this.btnGuardarConfig);
+            this.pnlContenido.Controls.Add(this.lblConfigResultado);
             this.pnlContenido.Location = new System.Drawing.Point(110, 20);
             this.pnlContenido.Name = "pnlContenido";
             this.pnlContenido.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.pnlContenido.Size = new System.Drawing.Size(660, 470);
+            this.pnlContenido.Size = new System.Drawing.Size(660, 610);
             this.pnlContenido.TabIndex = 1;
             //
             // lblInfo
@@ -63,7 +79,7 @@
             this.lblInfo.Location = new System.Drawing.Point(20, 20);
             this.lblInfo.Name = "lblInfo";
             this.lblInfo.Size = new System.Drawing.Size(600, 40);
-            this.lblInfo.Text = "Se generará una copia de seguridad completa (Backup Full) de la base de datos AviGestion, incluyendo todas las tablas del sistema. El sistema también genera un backup automático una vez por día.";
+            this.lblInfo.Text = "Se generará una copia de seguridad completa (Backup Full) de la base de datos AviGestion, incluyendo todas las tablas del sistema. El sistema también genera copias automáticas (se configuran al final de esta pantalla).";
             //
             // lblCarpeta
             //
@@ -196,6 +212,76 @@
             this.lblAutomatico.Size = new System.Drawing.Size(620, 48);
             this.lblAutomatico.Text = "";
             //
+            // lblSeparadorConfig
+            //
+            this.lblSeparadorConfig.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.lblSeparadorConfig.Location = new System.Drawing.Point(20, 468);
+            this.lblSeparadorConfig.Name = "lblSeparadorConfig";
+            this.lblSeparadorConfig.Size = new System.Drawing.Size(620, 2);
+            //
+            // lblConfigTitulo
+            //
+            this.lblConfigTitulo.AutoSize = true;
+            this.lblConfigTitulo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblConfigTitulo.Location = new System.Drawing.Point(20, 482);
+            this.lblConfigTitulo.Name = "lblConfigTitulo";
+            this.lblConfigTitulo.Text = "CONFIGURAR BACKUP AUTOMÁTICO";
+            //
+            // lblFrecuencia
+            //
+            this.lblFrecuencia.AutoSize = true;
+            this.lblFrecuencia.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblFrecuencia.Location = new System.Drawing.Point(20, 513);
+            this.lblFrecuencia.Name = "lblFrecuencia";
+            this.lblFrecuencia.Text = "Generar una copia:";
+            //
+            // cmbFrecuencia
+            //
+            this.cmbFrecuencia.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbFrecuencia.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbFrecuencia.Location = new System.Drawing.Point(200, 510);
+            this.cmbFrecuencia.Name = "cmbFrecuencia";
+            this.cmbFrecuencia.Size = new System.Drawing.Size(170, 23);
+            this.cmbFrecuencia.TabIndex = 7;
+            //
+            // lblRetencion
+            //
+            this.lblRetencion.AutoSize = true;
+            this.lblRetencion.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRetencion.Location = new System.Drawing.Point(20, 545);
+            this.lblRetencion.Name = "lblRetencion";
+            this.lblRetencion.Text = "Eliminar copias de más de:";
+            //
+            // cmbRetencion
+            //
+            this.cmbRetencion.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbRetencion.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbRetencion.Location = new System.Drawing.Point(200, 542);
+            this.cmbRetencion.Name = "cmbRetencion";
+            this.cmbRetencion.Size = new System.Drawing.Size(170, 23);
+            this.cmbRetencion.TabIndex = 8;
+            //
+            // btnGuardarConfig
+            //
+            this.btnGuardarConfig.BackColor = System.Drawing.Color.FromArgb(46, 92, 45);
+            this.btnGuardarConfig.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGuardarConfig.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnGuardarConfig.ForeColor = System.Drawing.Color.White;
+            this.btnGuardarConfig.Location = new System.Drawing.Point(400, 521);
+            this.btnGuardarConfig.Name = "btnGuardarConfig";
+            this.btnGuardarConfig.Size = new System.Drawing.Size(240, 36);
+            this.btnGuardarConfig.TabIndex = 9;
+            this.btnGuardarConfig.Text = "Guardar configuración";
+            this.btnGuardarConfig.UseVisualStyleBackColor = false;
+            this.btnGuardarConfig.Click += new System.EventHandler(this.btnGuardarConfig_Click);
+            //
+            // lblConfigResultado
+            //
+            this.lblConfigResultado.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblConfigResultado.Location = new System.Drawing.Point(20, 577);
+            this.lblConfigResultado.Name = "lblConfigResultado";
+            this.lblConfigResultado.Size = new System.Drawing.Size(620, 22);
+            //
             // openFileDialog1
             //
             this.openFileDialog1.Filter = "Backup de SQL Server (*.bak)|*.bak|Todos los archivos (*.*)|*.*";
@@ -204,7 +290,7 @@
             // FormBackup
             //
             this.BackColor = System.Drawing.Color.FromArgb(255, 255, 240);
-            this.ClientSize = new System.Drawing.Size(880, 520);
+            this.ClientSize = new System.Drawing.Size(880, 660);
             this.Controls.Add(this.pnlContenido);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MinimizeBox = false;
@@ -232,5 +318,13 @@
         private System.Windows.Forms.Button btnRestaurarBackup;
         private System.Windows.Forms.Label lblAutomatico;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
+        private System.Windows.Forms.Label lblSeparadorConfig;
+        private System.Windows.Forms.Label lblConfigTitulo;
+        private System.Windows.Forms.Label lblFrecuencia;
+        private System.Windows.Forms.ComboBox cmbFrecuencia;
+        private System.Windows.Forms.Label lblRetencion;
+        private System.Windows.Forms.ComboBox cmbRetencion;
+        private System.Windows.Forms.Button btnGuardarConfig;
+        private System.Windows.Forms.Label lblConfigResultado;
     }
 }

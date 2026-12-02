@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using AviGestion_.Logica;
 
 namespace AviGestion_.Datos
 {
@@ -119,7 +120,10 @@ namespace AviGestion_.Datos
                 cmd.ExecuteNonQuery();
                 con.Close();
 
-                return (int)outParam.Value;
+                int idNuevo = (int)outParam.Value;
+                // El pedido descontó stock: se vuelven a firmar los productos del pedido.
+                IntegridadLogica.FirmarProductosDePedido(idNuevo);
+                return idNuevo;
             }
             catch (Exception ex)
             {
@@ -140,6 +144,9 @@ namespace AviGestion_.Datos
                 cmd.Parameters.AddWithValue("@Id_Pedido", idPedido);
                 cmd.ExecuteNonQuery();
                 con.Close();
+
+                // La cancelación devolvió stock: se vuelven a firmar los productos del pedido.
+                IntegridadLogica.FirmarProductosDePedido(idPedido);
             }
             catch (Exception ex)
             {

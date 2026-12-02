@@ -81,17 +81,17 @@
             this.tlpSuperior.BackColor = System.Drawing.Color.Beige;
             this.tlpSuperior.ColumnCount = 2;
             this.tlpSuperior.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpSuperior.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 250F));
+            this.tlpSuperior.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 281F));
             this.tlpSuperior.Controls.Add(this.panel1, 0, 0);
             this.tlpSuperior.Controls.Add(this.btnAgregarCliente, 1, 0);
             this.tlpSuperior.Dock = System.Windows.Forms.DockStyle.Top;
             this.tlpSuperior.Location = new System.Drawing.Point(0, 0);
-            this.tlpSuperior.Margin = new System.Windows.Forms.Padding(4);
+            this.tlpSuperior.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.tlpSuperior.Name = "tlpSuperior";
-            this.tlpSuperior.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
+            this.tlpSuperior.Padding = new System.Windows.Forms.Padding(9, 5, 9, 5);
             this.tlpSuperior.RowCount = 1;
             this.tlpSuperior.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpSuperior.Size = new System.Drawing.Size(1179, 68);
+            this.tlpSuperior.Size = new System.Drawing.Size(1326, 85);
             this.tlpSuperior.TabIndex = 0;
             // 
             // panel1
@@ -100,21 +100,21 @@
             this.panel1.Controls.Add(this.txtBusquedaFiltrado);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(12, 8);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4);
+            this.panel1.Location = new System.Drawing.Point(13, 10);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel1.Name = "panel1";
-            this.panel1.Padding = new System.Windows.Forms.Padding(0, 15, 12, 0);
-            this.panel1.Size = new System.Drawing.Size(897, 52);
+            this.panel1.Padding = new System.Windows.Forms.Padding(0, 19, 14, 0);
+            this.panel1.Size = new System.Drawing.Size(1019, 65);
             this.panel1.TabIndex = 0;
             // 
             // txtBusquedaFiltrado
             // 
             this.txtBusquedaFiltrado.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBusquedaFiltrado.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtBusquedaFiltrado.Location = new System.Drawing.Point(50, 15);
-            this.txtBusquedaFiltrado.Margin = new System.Windows.Forms.Padding(4);
+            this.txtBusquedaFiltrado.Location = new System.Drawing.Point(56, 19);
+            this.txtBusquedaFiltrado.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtBusquedaFiltrado.Name = "txtBusquedaFiltrado";
-            this.txtBusquedaFiltrado.Size = new System.Drawing.Size(835, 22);
+            this.txtBusquedaFiltrado.Size = new System.Drawing.Size(949, 26);
             this.txtBusquedaFiltrado.TabIndex = 1;
             this.txtBusquedaFiltrado.TextChanged += new System.EventHandler(this.txtBusquedaFiltrado_TextChanged);
             this.txtBusquedaFiltrado.Enter += new System.EventHandler(this.txtBusquedaFiltrado_Enter);
@@ -126,10 +126,10 @@
             this.label1.Dock = System.Windows.Forms.DockStyle.Left;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.label1.Location = new System.Drawing.Point(0, 15);
+            this.label1.Location = new System.Drawing.Point(0, 19);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(50, 37);
+            this.label1.Size = new System.Drawing.Size(56, 46);
             this.label1.TabIndex = 2;
             this.label1.Text = "🔍 ";
             this.label1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -142,10 +142,10 @@
             this.btnAgregarCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAgregarCliente.Font = new System.Drawing.Font("Verdana", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAgregarCliente.ForeColor = System.Drawing.Color.White;
-            this.btnAgregarCliente.Location = new System.Drawing.Point(917, 8);
-            this.btnAgregarCliente.Margin = new System.Windows.Forms.Padding(4);
+            this.btnAgregarCliente.Location = new System.Drawing.Point(1040, 10);
+            this.btnAgregarCliente.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnAgregarCliente.Name = "btnAgregarCliente";
-            this.btnAgregarCliente.Size = new System.Drawing.Size(242, 52);
+            this.btnAgregarCliente.Size = new System.Drawing.Size(273, 65);
             this.btnAgregarCliente.TabIndex = 10;
             this.btnAgregarCliente.Text = "+ Agregar Cliente";
             this.btnAgregarCliente.UseVisualStyleBackColor = false;
@@ -157,10 +157,11 @@
             this.pnlGrilla.Controls.Add(this.dgvTablaClientes);
             this.pnlGrilla.Controls.Add(this.lblAyuda);
             this.pnlGrilla.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlGrilla.Location = new System.Drawing.Point(0, 68);
+            this.pnlGrilla.Location = new System.Drawing.Point(0, 85);
+            this.pnlGrilla.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.pnlGrilla.Name = "pnlGrilla";
-            this.pnlGrilla.Padding = new System.Windows.Forms.Padding(12, 4, 12, 4);
-            this.pnlGrilla.Size = new System.Drawing.Size(1179, 216);
+            this.pnlGrilla.Padding = new System.Windows.Forms.Padding(14, 5, 14, 5);
+            this.pnlGrilla.Size = new System.Drawing.Size(1326, 270);
             this.pnlGrilla.TabIndex = 2;
             // 
             // dgvTablaClientes
@@ -204,15 +205,15 @@
             this.dgvTablaClientes.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvTablaClientes.EnableHeadersVisualStyles = false;
             this.dgvTablaClientes.GridColor = System.Drawing.Color.Gainsboro;
-            this.dgvTablaClientes.Location = new System.Drawing.Point(12, 4);
-            this.dgvTablaClientes.Margin = new System.Windows.Forms.Padding(4);
+            this.dgvTablaClientes.Location = new System.Drawing.Point(14, 5);
+            this.dgvTablaClientes.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvTablaClientes.MultiSelect = false;
             this.dgvTablaClientes.Name = "dgvTablaClientes";
             this.dgvTablaClientes.ReadOnly = true;
             this.dgvTablaClientes.RowHeadersVisible = false;
             this.dgvTablaClientes.RowHeadersWidth = 51;
             this.dgvTablaClientes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvTablaClientes.Size = new System.Drawing.Size(1155, 188);
+            this.dgvTablaClientes.Size = new System.Drawing.Size(1298, 236);
             this.dgvTablaClientes.TabIndex = 3;
             this.dgvTablaClientes.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTablaClientes_CellDoubleClick);
             // 
@@ -284,11 +285,11 @@
             // 
             this.lblAyuda.AutoSize = true;
             this.lblAyuda.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblAyuda.Location = new System.Drawing.Point(12, 196);
+            this.lblAyuda.Location = new System.Drawing.Point(14, 241);
             this.lblAyuda.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAyuda.Name = "lblAyuda";
             this.lblAyuda.Padding = new System.Windows.Forms.Padding(0, 2, 0, 2);
-            this.lblAyuda.Size = new System.Drawing.Size(44, 20);
+            this.lblAyuda.Size = new System.Drawing.Size(51, 24);
             this.lblAyuda.TabIndex = 4;
             this.lblAyuda.Text = "label2";
             // 
@@ -299,128 +300,142 @@
             this.grbRegistrarModificar.Controls.Add(this.lblRegistrarModificar);
             this.grbRegistrarModificar.Controls.Add(this.tlpBotones);
             this.grbRegistrarModificar.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.grbRegistrarModificar.Location = new System.Drawing.Point(0, 284);
-            this.grbRegistrarModificar.Margin = new System.Windows.Forms.Padding(4);
+            this.grbRegistrarModificar.Location = new System.Drawing.Point(0, 355);
+            this.grbRegistrarModificar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.grbRegistrarModificar.Name = "grbRegistrarModificar";
-            this.grbRegistrarModificar.Padding = new System.Windows.Forms.Padding(8, 4, 8, 6);
-            this.grbRegistrarModificar.Size = new System.Drawing.Size(1179, 345);
+            this.grbRegistrarModificar.Padding = new System.Windows.Forms.Padding(9, 5, 9, 8);
+            this.grbRegistrarModificar.Size = new System.Drawing.Size(1326, 431);
             this.grbRegistrarModificar.TabIndex = 1;
             this.grbRegistrarModificar.TabStop = false;
             this.grbRegistrarModificar.Text = "Modificacion";
             // 
             // tlpCampos
             // 
-            this.lblEtiqueta.AutoSize = true;
-            this.lblEtiqueta.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEtiqueta.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.lblEtiqueta.Location = new System.Drawing.Point(40, 220);
-            this.lblEtiqueta.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblEtiqueta.Name = "lblEtiqueta";
-            this.lblEtiqueta.Size = new System.Drawing.Size(217, 17);
-            this.lblEtiqueta.TabIndex = 15;
-            this.lblEtiqueta.Text = "Campos con ( * ) son obligatorios";
+            this.tlpCampos.ColumnCount = 2;
+            this.tlpCampos.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tlpCampos.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tlpCampos.Controls.Add(this.lblNombreNegocio, 0, 0);
+            this.tlpCampos.Controls.Add(this.lblResponsable, 1, 0);
+            this.tlpCampos.Controls.Add(this.txtNombreNegocio, 0, 1);
+            this.tlpCampos.Controls.Add(this.txtResponsable, 1, 1);
+            this.tlpCampos.Controls.Add(this.lblTelefono, 0, 2);
+            this.tlpCampos.Controls.Add(this.lblDniCuil, 1, 2);
+            this.tlpCampos.Controls.Add(this.txtTelefono, 0, 3);
+            this.tlpCampos.Controls.Add(this.txtDniCuil, 1, 3);
+            this.tlpCampos.Controls.Add(this.lblCorreo, 0, 4);
+            this.tlpCampos.Controls.Add(this.lblDireccion, 1, 4);
+            this.tlpCampos.Controls.Add(this.txtEmail, 0, 5);
+            this.tlpCampos.Controls.Add(this.txtDireccion, 1, 5);
+            this.tlpCampos.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpCampos.Location = new System.Drawing.Point(9, 66);
+            this.tlpCampos.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.tlpCampos.Name = "tlpCampos";
+            this.tlpCampos.Padding = new System.Windows.Forms.Padding(45, 5, 45, 0);
+            this.tlpCampos.RowCount = 6;
+            this.tlpCampos.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tlpCampos.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tlpCampos.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tlpCampos.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tlpCampos.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tlpCampos.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tlpCampos.Size = new System.Drawing.Size(1308, 282);
+            this.tlpCampos.TabIndex = 1;
             // 
             // lblNombreNegocio
             // 
-            this.btnVerHistorial.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnVerHistorial.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.btnVerHistorial.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVerHistorial.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnVerHistorial.ForeColor = System.Drawing.Color.White;
-            this.btnVerHistorial.Location = new System.Drawing.Point(40, 244);
-            this.btnVerHistorial.Margin = new System.Windows.Forms.Padding(4);
-            this.btnVerHistorial.Name = "btnVerHistorial";
-            this.btnVerHistorial.Size = new System.Drawing.Size(144, 34);
-            this.btnVerHistorial.TabIndex = 10;
-            this.btnVerHistorial.Text = "Ver Historial";
-            this.btnVerHistorial.UseVisualStyleBackColor = false;
-            this.btnVerHistorial.Click += new System.EventHandler(this.btnVerHistorial_Click);
+            this.lblNombreNegocio.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.lblNombreNegocio.AutoSize = true;
+            this.lblNombreNegocio.BackColor = System.Drawing.Color.Transparent;
+            this.lblNombreNegocio.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNombreNegocio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
+            this.lblNombreNegocio.Location = new System.Drawing.Point(48, 15);
+            this.lblNombreNegocio.Margin = new System.Windows.Forms.Padding(3, 10, 3, 2);
+            this.lblNombreNegocio.Name = "lblNombreNegocio";
+            this.lblNombreNegocio.Size = new System.Drawing.Size(232, 21);
+            this.lblNombreNegocio.TabIndex = 0;
+            this.lblNombreNegocio.Text = "*NOMBRE DEL NEGOCIO";
             // 
             // lblResponsable
             // 
-            this.btnCancelar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnCancelar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCancelar.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCancelar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
-            this.btnCancelar.Location = new System.Drawing.Point(706, 244);
-            this.btnCancelar.Margin = new System.Windows.Forms.Padding(4);
-            this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(133, 34);
-            this.btnCancelar.TabIndex = 14;
-            this.btnCancelar.Text = "Cancelar";
-            this.btnCancelar.UseVisualStyleBackColor = true;
-            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
+            this.lblResponsable.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.lblResponsable.AutoSize = true;
+            this.lblResponsable.BackColor = System.Drawing.Color.Transparent;
+            this.lblResponsable.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblResponsable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
+            this.lblResponsable.Location = new System.Drawing.Point(657, 15);
+            this.lblResponsable.Margin = new System.Windows.Forms.Padding(3, 10, 3, 2);
+            this.lblResponsable.Name = "lblResponsable";
+            this.lblResponsable.Size = new System.Drawing.Size(331, 21);
+            this.lblResponsable.TabIndex = 1;
+            this.lblResponsable.Text = "*RESPONSABLE (nombre y apellido)";
             // 
             // txtNombreNegocio
             // 
-            this.btnGuardar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnGuardar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.btnGuardar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnGuardar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGuardar.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGuardar.ForeColor = System.Drawing.Color.White;
-            this.btnGuardar.Location = new System.Drawing.Point(847, 244);
-            this.btnGuardar.Margin = new System.Windows.Forms.Padding(4);
-            this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(193, 34);
-            this.btnGuardar.TabIndex = 13;
-            this.btnGuardar.Text = "Guardar Cambios";
-            this.btnGuardar.UseVisualStyleBackColor = false;
-            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
+            this.txtNombreNegocio.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtNombreNegocio.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNombreNegocio.Location = new System.Drawing.Point(48, 38);
+            this.txtNombreNegocio.Margin = new System.Windows.Forms.Padding(3, 0, 20, 10);
+            this.txtNombreNegocio.Name = "txtNombreNegocio";
+            this.txtNombreNegocio.Size = new System.Drawing.Size(586, 31);
+            this.txtNombreNegocio.TabIndex = 2;
             // 
             // txtResponsable
             // 
-            this.txtDireccion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.txtDireccion.Font = new System.Drawing.Font("Verdana", 9.75F);   // antes era Microsoft Sans Serif
-            this.txtDireccion.Location = new System.Drawing.Point(560, 188);
-            this.txtDireccion.Margin = new System.Windows.Forms.Padding(4);
-            this.txtDireccion.Name = "txtDireccion";
-            this.txtDireccion.Size = new System.Drawing.Size(480, 27);
-            this.txtDireccion.TabIndex = 12;
+            this.txtResponsable.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtResponsable.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtResponsable.Location = new System.Drawing.Point(657, 38);
+            this.txtResponsable.Margin = new System.Windows.Forms.Padding(3, 0, 20, 10);
+            this.txtResponsable.Name = "txtResponsable";
+            this.txtResponsable.Size = new System.Drawing.Size(586, 31);
+            this.txtResponsable.TabIndex = 3;
             // 
             // lblTelefono
             // 
-            this.txtDniCuil.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.txtDniCuil.Font = new System.Drawing.Font("Verdana", 9.75F);
-            this.txtDniCuil.Location = new System.Drawing.Point(560, 130);
-            this.txtDniCuil.Margin = new System.Windows.Forms.Padding(4);
-            this.txtDniCuil.Name = "txtDniCuil";
-            this.txtDniCuil.Size = new System.Drawing.Size(480, 27);
-            this.txtDniCuil.TabIndex = 11;
+            this.lblTelefono.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.lblTelefono.AutoSize = true;
+            this.lblTelefono.BackColor = System.Drawing.Color.Transparent;
+            this.lblTelefono.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTelefono.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
+            this.lblTelefono.Location = new System.Drawing.Point(48, 89);
+            this.lblTelefono.Margin = new System.Windows.Forms.Padding(3, 10, 3, 2);
+            this.lblTelefono.Name = "lblTelefono";
+            this.lblTelefono.Size = new System.Drawing.Size(117, 21);
+            this.lblTelefono.TabIndex = 4;
+            this.lblTelefono.Text = "*TELÉFONO";
             // 
             // lblDniCuil
             // 
-            this.txtEmail.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.txtEmail.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEmail.Location = new System.Drawing.Point(40, 188);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(4);
-            this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(480, 27);
-            this.txtEmail.TabIndex = 10;
+            this.lblDniCuil.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.lblDniCuil.AutoSize = true;
+            this.lblDniCuil.BackColor = System.Drawing.Color.Transparent;
+            this.lblDniCuil.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDniCuil.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
+            this.lblDniCuil.Location = new System.Drawing.Point(657, 89);
+            this.lblDniCuil.Margin = new System.Windows.Forms.Padding(3, 10, 3, 2);
+            this.lblDniCuil.Name = "lblDniCuil";
+            this.lblDniCuil.Size = new System.Drawing.Size(110, 21);
+            this.lblDniCuil.TabIndex = 5;
+            this.lblDniCuil.Text = "*DNI / CUIL";
             // 
             // txtTelefono
             // 
-            this.txtTelefono.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
+            this.txtTelefono.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtTelefono.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTelefono.Location = new System.Drawing.Point(40, 130);
-            this.txtTelefono.Margin = new System.Windows.Forms.Padding(4);
+            this.txtTelefono.Location = new System.Drawing.Point(48, 112);
+            this.txtTelefono.Margin = new System.Windows.Forms.Padding(3, 0, 20, 10);
             this.txtTelefono.Name = "txtTelefono";
-            this.txtTelefono.Size = new System.Drawing.Size(480, 27);
-            this.txtTelefono.TabIndex = 9;
+            this.txtTelefono.Size = new System.Drawing.Size(586, 31);
+            this.txtTelefono.TabIndex = 6;
             this.txtTelefono.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.SoloNumerosYGuiones_KeyPress);
             // 
             // txtDniCuil
             // 
             this.txtDniCuil.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtDniCuil.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDniCuil.Location = new System.Drawing.Point(602, 101);
-            this.txtDniCuil.Margin = new System.Windows.Forms.Padding(3, 0, 18, 8);
+            this.txtDniCuil.Location = new System.Drawing.Point(657, 112);
+            this.txtDniCuil.Margin = new System.Windows.Forms.Padding(3, 0, 20, 10);
             this.txtDniCuil.Name = "txtDniCuil";
-            this.txtDniCuil.Size = new System.Drawing.Size(520, 27);
+            this.txtDniCuil.Size = new System.Drawing.Size(586, 31);
             this.txtDniCuil.TabIndex = 7;
             // 
             // lblCorreo
@@ -430,149 +445,151 @@
             this.lblCorreo.BackColor = System.Drawing.Color.Transparent;
             this.lblCorreo.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCorreo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.lblCorreo.Location = new System.Drawing.Point(43, 144);
-            this.lblCorreo.Margin = new System.Windows.Forms.Padding(3, 8, 3, 2);
+            this.lblCorreo.Location = new System.Drawing.Point(48, 163);
+            this.lblCorreo.Margin = new System.Windows.Forms.Padding(3, 10, 3, 2);
             this.lblCorreo.Name = "lblCorreo";
-            this.lblCorreo.Size = new System.Drawing.Size(197, 17);
+            this.lblCorreo.Size = new System.Drawing.Size(235, 21);
             this.lblCorreo.TabIndex = 8;
             this.lblCorreo.Text = "*CORREO ELÉCTRONICO";
             // 
             // lblDireccion
             // 
-            this.lblDireccion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
+            this.lblDireccion.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblDireccion.AutoSize = true;
             this.lblDireccion.BackColor = System.Drawing.Color.Transparent;
             this.lblDireccion.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDireccion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.lblDireccion.Location = new System.Drawing.Point(560, 166);
-            this.lblDireccion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblDireccion.Location = new System.Drawing.Point(657, 163);
+            this.lblDireccion.Margin = new System.Windows.Forms.Padding(3, 10, 3, 2);
             this.lblDireccion.Name = "lblDireccion";
-            this.lblDireccion.Size = new System.Drawing.Size(102, 17);
+            this.lblDireccion.Size = new System.Drawing.Size(122, 21);
             this.lblDireccion.TabIndex = 9;
             this.lblDireccion.Text = "*DIRECCIÓN";
             // 
             // txtEmail
             // 
-            this.lblCorreo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.lblCorreo.AutoSize = true;
-            this.lblCorreo.BackColor = System.Drawing.Color.Beige;
-            this.lblCorreo.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCorreo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.lblCorreo.Location = new System.Drawing.Point(40, 166);
-            this.lblCorreo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblCorreo.Name = "lblCorreo";
-            this.lblCorreo.Size = new System.Drawing.Size(197, 17);
-            this.lblCorreo.TabIndex = 7;
-            this.lblCorreo.Text = "*CORREO ELÉCTRONICO";
+            this.txtEmail.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtEmail.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEmail.Location = new System.Drawing.Point(48, 213);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(3, 0, 20, 10);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(586, 31);
+            this.txtEmail.TabIndex = 10;
             // 
             // txtDireccion
             // 
-            this.lblDniCuil.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.lblDniCuil.AutoSize = true;
-            this.lblDniCuil.BackColor = System.Drawing.Color.Beige;
-            this.txtDniCuil.Font = new System.Drawing.Font("Verdana", 9.75F);
-            this.lblDniCuil.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.lblDniCuil.Location = new System.Drawing.Point(560, 108);
-            this.lblDniCuil.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblDniCuil.Name = "lblDniCuil";
-            this.lblDniCuil.Size = new System.Drawing.Size(480, 17);
-            this.lblDniCuil.TabIndex = 6;
-            this.lblDniCuil.Text = "*DNI / CUIL";
+            this.txtDireccion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtDireccion.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDireccion.Location = new System.Drawing.Point(657, 213);
+            this.txtDireccion.Margin = new System.Windows.Forms.Padding(3, 0, 20, 10);
+            this.txtDireccion.Name = "txtDireccion";
+            this.txtDireccion.Size = new System.Drawing.Size(586, 31);
+            this.txtDireccion.TabIndex = 11;
             // 
             // lblRegistrarModificar
             // 
-            this.lblTelefono.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.lblTelefono.AutoSize = true;
-            this.lblTelefono.BackColor = System.Drawing.Color.Beige;
-            this.lblTelefono.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTelefono.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.lblTelefono.Location = new System.Drawing.Point(40, 108);
-            this.lblTelefono.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTelefono.Name = "lblTelefono";
-            this.lblTelefono.Size = new System.Drawing.Size(97, 17);
-            this.lblTelefono.TabIndex = 5;
-            this.lblTelefono.Text = "*TELÉFONO";
+            this.lblRegistrarModificar.BackColor = System.Drawing.Color.Transparent;
+            this.lblRegistrarModificar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblRegistrarModificar.Font = new System.Drawing.Font("Verdana", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRegistrarModificar.Location = new System.Drawing.Point(9, 24);
+            this.lblRegistrarModificar.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblRegistrarModificar.Name = "lblRegistrarModificar";
+            this.lblRegistrarModificar.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.lblRegistrarModificar.Size = new System.Drawing.Size(1308, 42);
+            this.lblRegistrarModificar.TabIndex = 0;
+            this.lblRegistrarModificar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tlpBotones
             // 
-            this.txtResponsable.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.txtResponsable.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtResponsable.Location = new System.Drawing.Point(560, 72);
-            this.txtResponsable.Margin = new System.Windows.Forms.Padding(4);
-            this.txtResponsable.Name = "txtResponsable";
-            this.txtResponsable.Size = new System.Drawing.Size(480, 27);
-            this.txtResponsable.TabIndex = 4;
+            this.tlpBotones.ColumnCount = 4;
+            this.tlpBotones.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 191F));
+            this.tlpBotones.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpBotones.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 169F));
+            this.tlpBotones.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 248F));
+            this.tlpBotones.Controls.Add(this.btnVerHistorial, 0, 0);
+            this.tlpBotones.Controls.Add(this.lblEtiqueta, 1, 0);
+            this.tlpBotones.Controls.Add(this.btnCancelar, 2, 0);
+            this.tlpBotones.Controls.Add(this.btnGuardar, 3, 0);
+            this.tlpBotones.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.tlpBotones.Location = new System.Drawing.Point(9, 348);
+            this.tlpBotones.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.tlpBotones.Name = "tlpBotones";
+            this.tlpBotones.RowCount = 1;
+            this.tlpBotones.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpBotones.Size = new System.Drawing.Size(1308, 75);
+            this.tlpBotones.TabIndex = 2;
             // 
             // btnVerHistorial
             // 
-            this.lblResponsable.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.lblResponsable.AutoSize = true;
-            this.lblResponsable.BackColor = System.Drawing.Color.Beige;
-            this.lblResponsable.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblResponsable.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.lblResponsable.Location = new System.Drawing.Point(560, 50);
-            this.lblResponsable.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblResponsable.Name = "lblResponsable";
-            this.lblResponsable.Size = new System.Drawing.Size(273, 17);
-            this.lblResponsable.TabIndex = 3;
-            this.lblResponsable.Text = "*RESPONSABLE (nombre y apellido)";
+            this.btnVerHistorial.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
+            this.btnVerHistorial.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnVerHistorial.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVerHistorial.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnVerHistorial.ForeColor = System.Drawing.Color.White;
+            this.btnVerHistorial.Location = new System.Drawing.Point(11, 12);
+            this.btnVerHistorial.Margin = new System.Windows.Forms.Padding(11, 12, 11, 12);
+            this.btnVerHistorial.Name = "btnVerHistorial";
+            this.btnVerHistorial.Size = new System.Drawing.Size(169, 51);
+            this.btnVerHistorial.TabIndex = 0;
+            this.btnVerHistorial.Text = "Ver Historial";
+            this.btnVerHistorial.UseVisualStyleBackColor = false;
+            this.btnVerHistorial.Click += new System.EventHandler(this.btnVerHistorial_Click);
             // 
             // lblEtiqueta
             // 
-            this.txtNombreNegocio.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.txtNombreNegocio.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNombreNegocio.Location = new System.Drawing.Point(40, 72);
-            this.txtNombreNegocio.Margin = new System.Windows.Forms.Padding(4);
-            this.txtNombreNegocio.Name = "txtNombreNegocio";
-            this.txtNombreNegocio.Size = new System.Drawing.Size(480, 27);
-            this.txtNombreNegocio.TabIndex = 2;
+            this.lblEtiqueta.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblEtiqueta.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEtiqueta.ForeColor = System.Drawing.SystemColors.ButtonShadow;
+            this.lblEtiqueta.Location = new System.Drawing.Point(194, 0);
+            this.lblEtiqueta.Name = "lblEtiqueta";
+            this.lblEtiqueta.Size = new System.Drawing.Size(694, 75);
+            this.lblEtiqueta.TabIndex = 1;
+            this.lblEtiqueta.Text = "Campos con ( * ) son obligatorios";
+            this.lblEtiqueta.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btnCancelar
             // 
-            this.lblNombreNegocio.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-
-            this.lblNombreNegocio.AutoSize = true;
-            this.lblNombreNegocio.BackColor = System.Drawing.Color.Beige;
-            this.lblNombreNegocio.Font = new System.Drawing.Font("Arial Rounded MT Bold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNombreNegocio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
-            this.lblNombreNegocio.Location = new System.Drawing.Point(40, 50);
-            this.lblNombreNegocio.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblNombreNegocio.Name = "lblNombreNegocio";
-            this.lblNombreNegocio.Size = new System.Drawing.Size(193, 17);
-            this.lblNombreNegocio.TabIndex = 1;
-            this.lblNombreNegocio.Text = "*NOMBRE DEL NEGOCIO";
+            this.btnCancelar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancelar.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnCancelar.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
+            this.btnCancelar.Location = new System.Drawing.Point(902, 12);
+            this.btnCancelar.Margin = new System.Windows.Forms.Padding(11, 12, 11, 12);
+            this.btnCancelar.Name = "btnCancelar";
+            this.btnCancelar.Size = new System.Drawing.Size(147, 51);
+            this.btnCancelar.TabIndex = 2;
+            this.btnCancelar.Text = "Cancelar";
+            this.btnCancelar.UseVisualStyleBackColor = true;
+            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
             // 
             // btnGuardar
             // 
-            this.lblRegistrarModificar.BackColor = System.Drawing.Color.Beige;
-            this.lblRegistrarModificar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblRegistrarModificar.Font = new System.Drawing.Font("Verdana", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRegistrarModificar.Location = new System.Drawing.Point(40, 14);
-            this.lblRegistrarModificar.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblRegistrarModificar.Name = "lblRegistrarModificar";
-            this.lblRegistrarModificar.Size = new System.Drawing.Size(500, 30);
-            this.lblRegistrarModificar.TabIndex = 0;
-            this.lblRegistrarModificar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-
+            this.btnGuardar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(92)))), ((int)(((byte)(45)))));
+            this.btnGuardar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGuardar.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnGuardar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGuardar.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGuardar.ForeColor = System.Drawing.Color.White;
+            this.btnGuardar.Location = new System.Drawing.Point(1071, 12);
+            this.btnGuardar.Margin = new System.Windows.Forms.Padding(11, 12, 11, 12);
+            this.btnGuardar.Name = "btnGuardar";
+            this.btnGuardar.Size = new System.Drawing.Size(226, 51);
+            this.btnGuardar.TabIndex = 3;
+            this.btnGuardar.Text = "Guardar Cambios";
+            this.btnGuardar.UseVisualStyleBackColor = false;
+            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
             // 
             // FormClientes
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Beige;
-            this.ClientSize = new System.Drawing.Size(1179, 629);
+            this.ClientSize = new System.Drawing.Size(1326, 786);
             this.Controls.Add(this.pnlGrilla);
             this.Controls.Add(this.grbRegistrarModificar);
             this.Controls.Add(this.tlpSuperior);
-            this.Margin = new System.Windows.Forms.Padding(4);
-            this.MinimumSize = new System.Drawing.Size(1000, 640);
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.MinimumSize = new System.Drawing.Size(1122, 786);
             this.Name = "FormClientes";
             this.Text = "Gestion de Clientes";
             this.Load += new System.EventHandler(this.FormClientes_Load);

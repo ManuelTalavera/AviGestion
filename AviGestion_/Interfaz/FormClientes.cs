@@ -11,13 +11,13 @@ namespace AviGestion_.Interfaz
         private ClienteLogica clienteLogica = new ClienteLogica();
         private List<Cliente> listaOriginalClientes = new List<Cliente>();
         private int idClienteSeleccionado = -1;
-        private Usuario usuarioActual; 
+        private Usuario usuarioActual;
 
         public FormClientes(Usuario usuario)//Modificado
         {
             InitializeComponent();
             usuarioActual = usuario;
-            splitContainer1.Panel2Collapsed = false;
+            // El panel de edición arranca oculto; al ser Dock=Bottom, la grilla ocupa todo el espacio.
             grbRegistrarModificar.Visible = false;
             dgvTablaClientes.MultiSelect = false;
             dgvTablaClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -64,7 +64,7 @@ namespace AviGestion_.Interfaz
             lblAyuda.Font = new Font("Segoe UI", 9F, FontStyle.Italic);
             txtBusquedaFiltrado.Text = "Filtrar por Empresa, Nombre, Apellido, DNI/CUIL";
             txtBusquedaFiltrado.ForeColor = Color.Gray;
-            txtBusquedaFiltrado.TextChanged += txtBusquedaFiltrado_TextChanged;
+            // (El evento TextChanged ya está enlazado desde el Designer; no se vuelve a suscribir acá.)
             CargarDatosClientes();
         }
         #region Filtrado y etiqueta de sugerencia en el TextBox de búsqueda
@@ -74,7 +74,7 @@ namespace AviGestion_.Interfaz
 
             List<Cliente> listaFiltrada = new List<Cliente>();
 
-            if (string.IsNullOrEmpty(textoABuscar) || txtBusquedaFiltrado.Text == "Filtrar por Empresa, Nombre, Apellido, DNI/CUIL") 
+            if (string.IsNullOrEmpty(textoABuscar) || txtBusquedaFiltrado.Text == "Filtrar por Empresa, Nombre, Apellido, DNI/CUIL")
             {
                 dgvTablaClientes.DataSource = null;
                 dgvTablaClientes.DataSource = listaOriginalClientes;
@@ -101,7 +101,7 @@ namespace AviGestion_.Interfaz
             dgvTablaClientes.DataSource = listaFiltrada;
         }
 
-        
+
         private void txtBusquedaFiltrado_Enter(object sender, EventArgs e)
         {
             // Si el usuario hace clic y todavía está el texto de sugerencia, se borra y cambia la letra en negro
@@ -204,7 +204,7 @@ namespace AviGestion_.Interfaz
                 }
                 else
                 {
-                    BitacoraLogica.Registrar(usuarioActual.Nombre, "Modificación", "Clientes", "Se guardaron correctamente los datos modificados del cliente "+responsableCompleto+".");
+                    BitacoraLogica.Registrar(usuarioActual.Nombre, "Modificación", "Clientes", "Se guardaron correctamente los datos modificados del cliente " + responsableCompleto + ".");
 
                 }
 
@@ -214,7 +214,7 @@ namespace AviGestion_.Interfaz
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                BitacoraLogica.Registrar(usuarioActual.Nombre,"Guardado fallido", "Clientes","Error al registrar nuevo cliente/modificacion de datos"); 
+                BitacoraLogica.Registrar(usuarioActual.Nombre, "Guardado fallido", "Clientes", "Error al registrar nuevo cliente/modificacion de datos");
             }
         }
 
@@ -332,6 +332,6 @@ namespace AviGestion_.Interfaz
         }
         #endregion
 
-        
+
     }
 }

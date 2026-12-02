@@ -1,5 +1,7 @@
 ﻿using System;
 using System.IO;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Threading;
 using AviGestion_.Datos;
 
@@ -9,19 +11,19 @@ namespace AviGestion_.Logica
     {
         private DatosBackup datos = new DatosBackup();
 
-        
-        // DÍAS QUE SE CONSERVAN LOS BACKUPS AUTOMÁTICOS
-       
-        public const int DIAS_RETENCION_BACKUPS = 30;
 
-        
+        // DÍAS QUE SE CONSERVAN LOS BACKUPS AUTOMÁTICOS
+
+        public const int DIAS_RETENCION_BACKUPS = 2;
+
+
         private static int ocupado = 0;
         private static Timer temporizadorAutomatico;
 
-        
+
         public string GenerarBackup(string carpetaDestino, string usuarioActual, string rolActual)
         {
-            
+
             ValidarAdministrador(rolActual);
 
             if (string.IsNullOrWhiteSpace(carpetaDestino) || !Directory.Exists(carpetaDestino))
@@ -36,8 +38,36 @@ namespace AviGestion_.Logica
             }
             catch (Exception ex)
             {
-                BitacoraLogica.Registrar(usuarioActual, "Backup", "Backup", $"Error al generar backup: {ex.Message}");
-                throw new Exception("Ocurrió un error al generar el backup: " + ex.Message);
+                if (!EsErrorDePermisos(ex))
+                {
+                    BitacoraLogica.Registrar(usuarioActual, "Backup", "Backup", $"Error al generar backup: {ex.Message}");
+                    throw new Exception("Ocurrió un error al generar el backup: " + ex.Message);
+                }
+
+                // SQL Server escribe el .bak con SU cuenta de servicio, que no tiene permiso en carpetas
+                // personales (Escritorio, Documentos...). Se genera en una carpeta intermedia donde
+                // SQL Server y el usuario de Windows tienen permiso, y la aplicación copia el archivo al destino.
+                string rutaTemporal = Path.Combine(CarpetaCompartida(), nombreArchivo);
+                try
+                {
+                    datos.GenerarBackupCompleto(rutaTemporal);
+                }
+                catch (Exception ex2)
+                {
+                    BitacoraLogica.Registrar(usuarioActual, "Backup", "Backup", $"Error al generar backup: {ex2.Message}");
+                    throw new Exception("Ocurrió un error al generar el backup: " + ex2.Message);
+                }
+
+                try
+                {
+                    File.Copy(rutaTemporal, rutaCompleta, true);
+                    try { File.Delete(rutaTemporal); } catch { }
+                }
+                catch
+                {
+                    // No se pudo copiar a la carpeta elegida: el backup queda en la carpeta intermedia.
+                    rutaCompleta = rutaTemporal;
+                }
             }
 
             BitacoraLogica.Registrar(usuarioActual, "Backup", "Backup", $"Backup generado en: {rutaCompleta}");
@@ -108,7 +138,7 @@ namespace AviGestion_.Logica
 
         public static void EjecutarBackupAutomaticoSiCorresponde()
         {
-            if (Interlocked.Exchange(ref ocupado, 1) == 1) return;   
+            if (Interlocked.Exchange(ref ocupado, 1) == 1) return;
             try
             {
                 var datos = new DatosBackup();
@@ -157,7 +187,7 @@ namespace AviGestion_.Logica
                     }
                     catch
                     {
-                        
+
                     }
                 }
             }
@@ -173,6 +203,35 @@ namespace AviGestion_.Logica
         // Datos para mostrar en la pantalla de Backup.
         public string CarpetaBackupsAutomaticos() { return datos.CarpetaBackupPorDefecto(); }
         public DateTime? UltimoBackupAutomatico() { return datos.UltimoBackupAutomatico(); }
+
+        // Carpeta (ProgramData\AviGestion\BackupsTemp) con permiso de escritura para SQL Server y para el usuario.
+        private static string CarpetaCompartida()
+        {
+            string carpeta = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "AviGestion", "BackupsTemp");
+            Directory.CreateDirectory(carpeta);
+            try
+            {
+                DirectoryInfo di = new DirectoryInfo(carpeta);
+                DirectorySecurity seguridad = di.GetAccessControl();
+                SecurityIdentifier todos = new SecurityIdentifier(WellKnownSidType.WorldSid, null);
+                seguridad.AddAccessRule(new FileSystemAccessRule(todos, FileSystemRights.Modify,
+                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+                    PropagationFlags.None, AccessControlType.Allow));
+                di.SetAccessControl(seguridad);
+            }
+            catch { }
+            return carpeta;
+        }
+
+        // Detecta el error 3201 / "Operating system error 5 (Acceso denegado)" de SQL Server.
+        private static bool EsErrorDePermisos(Exception ex)
+        {
+            string m = ex.Message ?? "";
+            return m.IndexOf("error 5", StringComparison.OrdinalIgnoreCase) >= 0
+                || m.IndexOf("Acceso denegado", StringComparison.OrdinalIgnoreCase) >= 0
+                || m.IndexOf("Access is denied", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
 
         private void ValidarAdministrador(string rolActual)
         {

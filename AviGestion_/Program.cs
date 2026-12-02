@@ -16,6 +16,21 @@ namespace AviGestion_
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            // Título de las ventanas: los formularios que no tienen un Text propio muestran el nombre
+            // de su clase (por ejemplo "FormMenu"). Acá se les pone el nombre del sistema.
+            Application.Idle += (s, e) =>
+            {
+                foreach (Form f in Application.OpenForms)
+                {
+                    if (string.IsNullOrWhiteSpace(f.Text) ||
+                        string.Equals(f.Text, f.GetType().Name, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(f.Text, f.Name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        f.Text = "AviGestión";
+                    }
+                }
+            };
+
             // Errores no controlados: quedan registrados como anomalías internas (no se cierra el sistema por eso).
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             Application.ThreadException += (s, e) =>
